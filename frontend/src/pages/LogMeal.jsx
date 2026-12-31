@@ -1,3 +1,4 @@
+import TextMeal from './TextMeal';
 import { useState, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -80,7 +81,7 @@ export default function LogMeal() {
     <div className="max-w-2xl mx-auto animate-[fadeInUp_0.5s_ease-out_both]">
       <div className="mb-8">
         <h1 className="font-display text-4xl font-extrabold text-slate-800 tracking-tight mb-2">Log a Meal</h1>
-        <p className="text-slate-500 font-medium">Snap a photo — our AI identifies every food and calculates nutrition instantly.</p>
+        <p className="text-slate-500 font-medium">Describe your meal or upload a photo for a nutrition estimate.</p>
       </div>
 
       {/* Meal Type Selector */}
@@ -96,6 +97,8 @@ export default function LogMeal() {
           ))}
         </div>
       </div>
+
+      {stage === STAGES.idle && <TextMeal key={mealType} mealType={mealType} onSaved={() => navigate('/')} />}
 
       {/* Upload / Preview Area */}
       {(stage === STAGES.idle || stage === STAGES.uploading) && (

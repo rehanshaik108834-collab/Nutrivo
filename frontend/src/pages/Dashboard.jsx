@@ -414,14 +414,15 @@ function MealCard({ meal, onDelete }) {
         <div className="font-bold text-slate-800 text-sm truncate">{meal.name}</div>
         <div className="text-xs text-slate-400 font-medium mt-0.5">
           {new Date(meal.loggedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+          {meal.entryType === 'text' && ' · ' + meal.description}
           {meal.nutrition?.protein > 0 && ` · ${Math.round(meal.nutrition.protein)}g protein`}
         </div>
       </div>
       <div className="flex items-center gap-3 flex-shrink-0">
-        <div className="text-right">
+        {meal.entryType === 'text' ? <span className="text-sm text-slate-500">Text log</span> : <div className="text-right">
           <div className="font-display font-extrabold text-xl text-slate-800 leading-none">{cals}</div>
           <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">kcal</div>
-        </div>
+        </div>}
         <button onClick={handleDelete} disabled={deleting}
           className="w-8 h-8 flex items-center justify-center rounded-xl bg-red-50 text-red-400 opacity-0 group-hover:opacity-100 hover:bg-red-100 transition-all disabled:opacity-40">
           <Trash2 className="w-3.5 h-3.5" />
