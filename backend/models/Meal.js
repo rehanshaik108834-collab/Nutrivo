@@ -13,8 +13,9 @@ const nutritionSchema = new mongoose.Schema({
 
 const mealSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  imageData: { type: String, required: true }, // base64 or URL
-  imageMimeType: { type: String, default: 'image/jpeg' },
+  entryType: { type: String, enum: ['photo', 'text'], default: 'photo' },
+  imageData: { type: String, required() { return this.entryType !== 'text'; } }, // base64 or URL
+  imageMimeType: { type: String, default() { return this.entryType === 'text' ? undefined : 'image/jpeg'; } },
   mealType: {
     type: String,
     enum: ['breakfast', 'lunch', 'dinner', 'snack'],

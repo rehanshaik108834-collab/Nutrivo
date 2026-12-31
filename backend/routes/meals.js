@@ -82,6 +82,8 @@ Rules:
   }
 }
 
+router.use('/text', require('./textMeals'));
+
 // Log a meal
 router.post('/', auth, async (req, res) => {
   try {
